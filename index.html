@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Goro landing page, concept B</title>
+<title>Goro | Main landing page</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&amp;display=swap" rel="stylesheet">
 <style>
@@ -119,6 +119,30 @@ html{scroll-padding-top:72px}body{overflow-x:clip}img,svg{max-width:100%}
 }
 
 </style>
+<style>
+.nav-variants{--variant-bg:#F7F9F6;--variant-fg:#16241C;--variant-border:#DCE8E0;position:relative;flex:none}
+.variation-label{display:flex;align-items:center;gap:8px;cursor:pointer;list-style:none}
+.variation-label::-webkit-details-marker{display:none}
+.variation-label::after{content:"";width:7px;height:7px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg) translateY(-2px);transition:transform .18s ease}
+.nav-variants[open] .variation-label::after{transform:rotate(225deg) translate(-2px,-1px)}
+.variation-menu{display:none;position:absolute;z-index:60;top:calc(100% + 14px);left:-12px;min-width:190px;padding:8px;border:1px solid var(--variant-border);border-radius:14px;background:var(--variant-bg);box-shadow:0 16px 36px rgba(22,36,28,.16)}
+.nav-variants[open] .variation-menu{display:grid}
+.variation-menu a{padding:10px 12px;border-radius:8px;color:var(--variant-fg);font-size:14px;text-decoration:none;white-space:nowrap}
+.variation-menu a:hover,.variation-menu a:focus-visible{background:rgba(30,91,63,.12)}
+.variation-menu a[aria-current="page"]{font-weight:700}
+.variation-label:focus-visible{outline:2px solid currentColor;outline-offset:4px;border-radius:4px}
+@media(max-width:899px){
+  .nav-variants{width:100%}
+  .nav-variants .variation-label{justify-content:space-between}
+  .variation-menu{position:static;min-width:0;padding:0 0 6px 14px;border:0;border-radius:0;box-shadow:none;background:transparent}
+  .variation-menu a{padding:12px 0;border-radius:0;border-bottom:1px solid var(--variant-border);font-size:16px}
+}
+@media(min-width:900px){
+  .nav-links{gap:16px}
+  .nav-variants .variation-label{font-size:16px;font-weight:500;letter-spacing:0;padding:0;border:0;opacity:1;transform:none}
+}
+@media(prefers-reduced-motion:reduce){.variation-label::after{transition:none}}
+</style>
 </head>
 <body>
 
@@ -126,7 +150,7 @@ html{scroll-padding-top:72px}body{overflow-x:clip}img,svg{max-width:100%}
 <div style="background:#0B3B2C;color:#F7F9F6">
 <header class="nav"><div class="nav-in"><a href="#top" aria-label="Goro home" style="display:block;line-height:0"><svg viewBox="-4 -4 274 102" style="height:42px;width:113px;display:block" role="img" aria-label="Goro"><path fill="#7BD9A4" fill-rule="evenodd" d="M226.05,86.20 C216.18,85.61 208.50,81.57 202.59,73.85 C199.09,69.29 196.90,61.69 197.14,54.95 C197.64,40.71 207.00,29.25 220.34,26.55 C245.51,21.46 264.45,40.10 258.65,64.25 C255.31,78.19 242.00,87.15 226.05,86.20 Z M40.00,86.13 C28.45,85.34 19.03,79.99 12.90,70.74 C10.81,67.60 8.76,63.14 8.05,60.24 C7.91,59.64 7.68,58.77 7.54,58.31 C6.51,54.90 6.02,46.54 6.57,42.10 C6.70,41.14 6.84,39.88 6.90,39.30 C7.05,37.92 7.14,37.44 7.49,36.30 C7.66,35.78 7.90,34.90 8.04,34.35 C11.55,20.48 23.74,9.63 37.85,7.81 C58.81,5.11 74.37,13.22 79.20,29.35 C80.30,33.04 80.34,33.02 74.10,33.45 C72.09,33.59 69.89,33.74 69.20,33.80 C68.51,33.85 67.48,33.92 66.90,33.95 C66.32,33.98 65.21,34.05 64.42,34.11 C61.97,34.29 61.67,34.12 60.39,31.76 C56.56,24.66 48.72,21.88 39.26,24.25 C29.40,26.74 23.85,38.12 25.73,52.00 C27.47,64.81 36.81,72.00 49.25,70.12 C55.49,69.17 60.17,65.62 62.16,60.32 C63.09,57.87 62.98,57.84 54.37,57.76 C46.26,57.69 46.35,57.70 45.99,56.28 C45.82,55.63 45.83,45.31 46.00,44.69 C46.38,43.29 44.99,43.39 63.66,43.42 C81.68,43.45 80.24,43.38 80.73,44.33 C81.19,45.22 81.29,82.53 80.84,83.50 C80.32,84.61 80.43,84.59 74.15,84.59 C67.13,84.60 67.27,84.64 66.84,82.34 C65.73,76.44 65.68,76.38 63.30,78.63 C57.25,84.34 49.63,86.80 40.00,86.13 Z M115.45,86.09 C99.24,84.93 87.70,72.45 87.70,56.09 C87.70,35.85 104.17,22.82 125.40,26.26 C136.93,28.13 146.26,36.42 149.00,47.24 C149.21,48.07 149.50,49.18 149.64,49.71 C150.26,52.09 150.29,59.86 149.70,62.14 C148.86,65.35 148.55,66.41 148.16,67.48 C144.38,77.78 134.29,85.10 122.53,86.05 C120.56,86.21 117.41,86.23 115.45,86.09 Z M161.75,84.60 C157.79,84.54 157.71,84.52 157.23,83.45 C157.01,82.95 156.88,29.74 157.10,28.72 C157.43,27.19 157.33,27.21 165.65,27.19 C174.79,27.16 174.10,26.86 174.20,30.95 C174.29,34.68 174.66,35.05 176.40,33.08 C180.70,28.22 184.34,26.37 189.90,26.23 C195.18,26.10 194.95,25.70 194.95,34.85 C194.95,43.41 195.11,42.90 192.50,42.80 C188.37,42.65 185.59,42.83 184.01,43.36 C179.72,44.80 177.25,47.40 175.72,52.10 C174.90,54.61 174.95,53.58 174.95,69.00 C174.95,83.44 174.96,83.13 174.51,83.86 C173.99,84.71 172.76,84.78 161.75,84.60 Z M121.25,71.49 C128.15,70.11 132.22,63.97 131.97,55.30 C131.69,45.99 126.79,40.45 118.85,40.45 C110.38,40.46 105.82,46.37 106.02,57.06 C106.21,66.95 112.78,73.18 121.25,71.49 Z M231.68,71.21 C238.62,69.45 242.20,62.47 241.11,52.85 C240.19,44.72 234.73,39.76 227.42,40.40 C220.67,40.99 217.09,44.82 215.49,53.15 C214.72,57.19 215.91,62.96 218.23,66.40 C221.07,70.61 226.47,72.54 231.68,71.21 Z"/></svg></a>
 <input id="navchk" class="sr" type="checkbox" aria-label="Menu"><label for="navchk" class="burger" title="Menu"><span class="bi"><b></b><b></b></span></label>
-<nav class="nav-links" aria-label="Main"><a href="#how" class="nl">How it works</a><a href="#pricing" class="nl">Pricing</a><a href="#control" class="nl">Human approval</a><a href="#faq" class="nl">Questions</a><a href="#demo" class="nbtn" style="text-decoration:none;background:#7BD9A4;color:#0B3B2C;padding:13px 22px;border-radius:999px;font-weight:700;text-align:center">Book a demo</a></nav></div></header>
+<nav class="nav-links" aria-label="Main"><a href="#how" class="nl">How it works</a><a href="#pricing" class="nl">Pricing</a><a href="#control" class="nl">Human approval</a><a href="#faq" class="nl">Questions</a><details class="nav-variants"><summary class="nl variation-label">Variations</summary><div class="variation-menu"><a href="index.html" aria-current="page">Main landing page</a><a href="Goro%20landing%20A%20animated.html">Concept A</a><a href="Goro%20landing%20B%20animated.html">Concept B</a></div></details><a href="#demo" class="nbtn" style="text-decoration:none;background:#7BD9A4;color:#0B3B2C;padding:13px 22px;border-radius:999px;font-weight:700;text-align:center">Book a demo</a></nav></div></header>
 <div style="background:#F7F9F6;color:#16241C">
 <div class="px py" id="top" style="--pt:72px;--pb:80px;max-width:1200px;margin:0 auto;padding:72px 32px 80px;display:flex;justify-content:center">
 <div class="hero" style="max-width:820px;min-width:0;text-align:center;display:flex;flex-direction:column;align-items:center"><div style="display:inline-block;font-size:14px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#1E5B3F;border:1.5px solid #1E5B3F;border-radius:999px;padding:7px 14px">Built for insurers in Ghana</div>
